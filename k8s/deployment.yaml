@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: security-demo-app
-  namespace: default
+  namespace: security-demo
   labels:
     app.kubernetes.io/name: security-demo-app
     app.kubernetes.io/component: backend
@@ -16,16 +16,20 @@ spec:
       labels:
         app: security-demo-app
     spec:
+      automountServiceAccountToken: false
+      
       securityContext:
         runAsNonRoot: true
         runAsUser: 65532
         runAsGroup: 65532
         fsGroup: 65532
+        seccompProfile:
+          type: RuntimeDefault
 
       containers:
         - name: app
-          image: demo-sec-app:latest
-          imagePullPolicy: IfNotPresent
+          image: demo-sec-app:v1.0.0
+          imagePullPolicy: Always
           
           ports:
             - containerPort: 8080
