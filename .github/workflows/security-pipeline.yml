@@ -74,7 +74,7 @@ jobs:
           docker build -t demo-sec-app:${{ github.sha }} ./app
 
       - name: Run Trivy Scanner
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@master
         with:
           image-ref: 'demo-sec-app:${{ github.sha }}'
           format: 'table'
@@ -127,7 +127,7 @@ jobs:
     if: always()
     steps:
       - name: Send Telegram Notification
-        uses: appleboy/telegram-action@v1.1.1
+        uses: appleboy/telegram-action@master
         with:
           to: ${{ secrets.TELEGRAM_TO }}
           token: ${{ secrets.TELEGRAM_TOKEN }}
