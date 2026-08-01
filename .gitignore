@@ -1,0 +1,26 @@
+# Go Binaries & Build Artifacts
+/app/server
+*.exe
+*.exe-node
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Secrets & Environment Files 
+.env
+.env.*
+*.pem
+*.key
+*.crt
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS Files
+.DS_Store
+Thumbs.db
