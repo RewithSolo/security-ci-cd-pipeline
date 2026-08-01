@@ -1,4 +1,4 @@
-# DevSecOps Pipeline & K8s Security Hardening
+# DevSecOps Pipeline | Security CI/CD
 Automated CI/CD pipeline for a Go microservice using GitHub Actions. Implements static security analysis, secret scanning, Infrastructure-as-Code (IaC) verification, container vulnerability scanning, artifact publishing, and offline manifest validation.
 [![Security Pipeline](https://github.com/RewithSolo/security-ci-cd-pipeline/actions/workflows/security-pipeline.yml/badge.svg)](https://github.com/RewithSolo/security-ci-cd-pipeline/actions)
 ![Go Version](https://img.shields.io/badge/Go-1.24-00ADD8?style=flat&logo=go)
