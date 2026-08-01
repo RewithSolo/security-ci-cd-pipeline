@@ -122,8 +122,11 @@ jobs:
           echo "Updating Kubernetes deployment image tag..."
           sed -i "s|image: .*|image: ${{ env.IMAGE_BASE }}/security-demo-app:${{ github.sha }}|g" k8s/deployment.yaml
           
-          echo "Validating manifests syntax..."
-          kubectl apply --dry-run=client --validate=false -f k8s/
+          echo "Installing Kubeconform for offline schema validation..."
+          curl -sL https://github.com/yannh/kubeconform/releases/download/v0.6.7/kubeconform-linux-amd64.tar.gz | tar xz
+          
+          echo "Validating Kubernetes manifests syntax and schema..."
+          ./kubeconform -summary -strict k8s/
 
   # 6. TELEGRAM NOTIFICATION
   telegram-notification:
